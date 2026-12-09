@@ -1,0 +1,56 @@
+# PixelDs build (fork of melonDS Android).
+#
+# Build APK debug di GitHub Actions (gratis, tanpa keystore / tanpa secret).
+# Cara pakai: push ke branch mana pun, atau jalankan manual dari tab Actions
+# ("Run workflow"). APK bisa diunduh dari Artifacts di halaman run tersebut
+# (nama artifact: PixelDs).
+#
+# Catatan: ini build DEBUG (ditandatangani otomatis oleh Gradle), bukan release.
+# Untuk build release bertanda tangan sendiri, pakai .github/workflows/release.yaml
+# dan isi secret keystore sendiri.
+
+name: PixelDs Android Build
+
+# Controls when the action will run.
+on:
+  # Triggers the workflow on push to any branch
+  push:
+    branches: [ '**' ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  build:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: zulu
+          cache: gradle
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Build PixelDs Android (debug APK)
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :app:assembleGitHubNightlyDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PixelDs
+          path: app/build/outputs/apk/gitHubNightly/debug/app-gitHub-nightly-debug.apk
