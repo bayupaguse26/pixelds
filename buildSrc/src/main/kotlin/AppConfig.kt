@@ -1,17 +1,16 @@
 object AppConfig {
     const val compileSdkVersion = 37
     const val targetSdkVersion = compileSdkVersion
-    // PixelDs: minSdk 23 (Android 6.0) — ini batas terendah yang jujur untuk proyek ini.
-    // Android 5.0 (API 21) TIDAK bisa: library AndroidX yang dipakai di katalog ini
-    // (core-ktx 1.19.0, appcompat 1.8.0, room 2.8.4, work 2.11.2, lifecycle 2.11.0,
-    // material 1.14.0, camera 1.6.1, compose ui 1.10.0, activity/fragment/window, dll.)
-    // mendeklarasikan minSdk 23 di manifest mereka (dicek langsung dari AAR di Maven).
-    // minSdk 21 akan gagal di manifest merger. Supaya bisa API 21, semua library itu
-    // harus di-downgrade ke versi lama (2024 ke bawah) — restrukturisasi besar, bukan
-    // sekadar ubah angka. AGP 9.3 sendiri tidak memaksakan batas minSdk; batasnya
-    // datang dari library. NDK 28 sendiri masih mendukung API 21, jadi sisi native
-    // bukan masalah.
-    const val minSdkVersion = 23
+    // PixelDs: minSdk 24 (Android 7.0). Dulu 23 (Android 6.0), tapi build gagal
+    // di linker: GPU_OpenGL.cpp / GPU3D_OpenGL.cpp / GPU3D_Compute.cpp memakai
+    // glFramebufferTexture, glColorMaski dan glTexBuffer — itu fungsi OpenGL ES 3.2,
+    // yang simbolnya baru ada di libGLESv3.so mulai API 24 (Android N). Di API 23
+    // linker menolak: "undefined symbol". Ini bukan bug kode, melainkan batas
+    // platform: renderer melonDS butuh GLES 3.2. Upstream melonDS Android juga
+    // minSdk 24 karena alasan yang sama. Android 6.0 tidak bisa tanpa menulis
+    // ulang renderer (ganti glColorMaski→glColorMask, glFramebufferTexture→
+    // glFramebufferTexture2D, dan hapus compute renderer yang butuh glTexBuffer).
+    const val minSdkVersion = 24
     const val ndkVersion = "28.0.13004108"
 
     const val versionCode = 41
