@@ -275,6 +275,9 @@ std::vector<AdapterData> LibPCap::GetAdapters() const noexcept
 
 #else
 
+#if !defined(__ANDROID__) || (defined(__ANDROID_API__) && __ANDROID_API__ >= 24)
+    // PixelDs: getifaddrs()/freeifaddrs() only exist in the NDK from API 24.
+    // On Android API 23 the adapters are returned without IP/MAC filled in.
     struct ifaddrs* addrs;
     if (getifaddrs(&addrs) != 0)
     {
@@ -330,6 +333,7 @@ std::vector<AdapterData> LibPCap::GetAdapters() const noexcept
     }
 
     freeifaddrs(addrs);
+#endif // !__ANDROID__ || __ANDROID_API__ >= 24
 
 #endif // __WIN32__
 
