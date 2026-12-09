@@ -1,24 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#333</color>
-    <color name="colorPrimaryDark">#222</color>
-    <color name="colorAccent">#f44336</color>
-    <color name="colorSurface">#303030</color>
-    <color name="colorBackground">#303030</color>
+    <!-- PixelDs theme: Midnight Lime — navy #0A0F16 + lime #A3E635 -->
+    <color name="colorPrimary">#0A0F16</color>
+    <color name="colorPrimaryDark">#060A10</color>
+    <color name="colorAccent">#A3E635</color>
+    <color name="colorSurface">#111827</color>
+    <color name="colorBackground">#0A0F16</color>
 
     <color name="textColorPrimary">#FFFFFF</color>
     <color name="textColorSecondary">#B3FFFFFF</color>
 
-    <color name="toolbarBackground">#333333</color>
+    <color name="toolbarBackground">#0A0F16</color>
     <color name="switchThumbUnselected">#b9b9b9</color>
 
     <color name="romConfigButtonDefault">#AAA</color>
 
-    <color name="navigationBarBackground">#333</color>
-    <color name="prefSwitchRailColor">#80F54336</color>
+    <color name="navigationBarBackground">#0A0F16</color>
+    <color name="prefSwitchRailColor">#80A3E635</color>
 
     <color name="buttonContrasted">#DFFF</color>
-    <color name="divider">#4A4A4A</color>
+    <color name="divider">#1F2937</color>
 
     <color name="splashBackground">@color/colorPrimary</color>
     <color name="splashToolbar">@color/colorPrimaryDark</color>

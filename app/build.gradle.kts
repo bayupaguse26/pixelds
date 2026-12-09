@@ -45,6 +45,16 @@ android {
         externalNativeBuild {
             cmake {
                 cppFlags("-std=c++17 -Wno-write-strings")
+                // PixelDs: build debug tetap dioptimasi -O3. Tanpa ini, NDK mengompilasi
+                // kode native build debug dengan -O0 (tanpa optimasi sama sekali) — JIT
+                // dan core jadi jauh lebih lambat, FPS jatuh (~30) dan audio ikut melambat
+                // karena audio mengikuti kecepatan emulasi. Argumen -D di bawah ini
+                // mengalahkan default -O0 dari toolchain NDK (cache entry dari command
+                // line tidak ditimpa oleh set() biasa di toolchain).
+                arguments(
+                    "-DCMAKE_C_FLAGS_DEBUG=-O3 -g",
+                    "-DCMAKE_CXX_FLAGS_DEBUG=-O3 -g"
+                )
             }
         }
     }

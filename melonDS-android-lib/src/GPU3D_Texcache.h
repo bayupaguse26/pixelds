@@ -257,7 +257,10 @@ public:
             texArrays.resize(texArrays.size()+1);
             TexHandleT& array = texArrays[texArrays.size()-1];
 
-            u32 layers = std::min<u32>((8*1024*1024) / (width*height*4), 64);
+            // PixelDs (Mali fix, after MabarDS/EmuNDS): Mali/Adreno copy a whole
+            // texture when a still-in-use one is updated ("resource ghosting"),
+            // so keep each array small (1 MB instead of 8 MB).
+            u32 layers = std::max<u32>(1, std::min<u32>((1*1024*1024) / (width*height*4), 64));
 
             // allocate new array texture
             //printf("allocating new layer set for %d %d %d %d\n", width, height, texArrays.size()-1, array.ImageDescriptor);

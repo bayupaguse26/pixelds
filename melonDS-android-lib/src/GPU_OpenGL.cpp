@@ -217,6 +217,13 @@ void GLCompositor::SetScaleFactor(int scale) noexcept
         glBindFramebuffer(GL_FRAMEBUFFER, CompScreenOutputFB[i]);
         glFramebufferTexture(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, CompScreenOutputTex[i], 0);
         glDrawBuffers(1, fbassign);
+        // PixelDs (Mali fix, after MabarDS/EmuNDS): a freshly allocated output
+        // texture holds undefined memory on mobile GPUs (Mali/Adreno) — clear
+        // it so the first frames aren't garbage.
+        glDisable(GL_SCISSOR_TEST);
+        glColorMaski(0, GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+        glClearColor(0, 0, 0, 1);
+        glClear(GL_COLOR_BUFFER_BIT);
         free(zeroPixels);
     }
 
