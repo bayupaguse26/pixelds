@@ -13,7 +13,9 @@ plugins {
 
 android {
     signingConfigs {
-        create("debug") {
+        // NOTE: jangan pakai create("debug") — Android Gradle Plugin sudah
+        // membuat signing config "debug" bawaan, jadi harus getByName.
+        getByName("debug") {
             // PixelDs: keystore debug PERSISTEN yang di-commit di repo
             // (app/debug.keystore, alias androiddebugkey, password "android").
             // Build debug GitHub Actions dulu memakai debug keystore ephemeral
