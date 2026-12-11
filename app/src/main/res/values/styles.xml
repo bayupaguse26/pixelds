@@ -112,7 +112,6 @@
     <style name="AppTheme.Settings" parent="AppTheme">
         <item name="android:windowBackground">@color/settingsBackground</item>
         <item name="android:colorBackground">@color/settingsBackground</item>
-        <item name="colorBackground">@color/settingsBackground</item>
         <item name="colorSurface">@color/settingsSurface</item>
         <item name="android:textColorPrimary">@color/settingsTextPrimary</item>
         <item name="android:textColorSecondary">@color/settingsTextSecondary</item>
@@ -141,7 +140,6 @@
          panel navy, teks putih, radio & tombol lime -->
     <style name="SettingsDialog" parent="ThemeOverlay.AppCompat.Dialog.Alert">
         <item name="android:colorBackground">@color/settingsSurface</item>
-        <item name="colorBackground">@color/settingsSurface</item>
         <item name="colorSurface">@color/settingsSurface</item>
         <item name="android:textColorPrimary">@color/settingsTextPrimary</item>
         <item name="android:textColorSecondary">@color/settingsTextSecondary</item>
