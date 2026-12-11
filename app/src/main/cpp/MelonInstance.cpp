@@ -653,20 +653,44 @@ void MelonInstance::updateRenderer()
 
     if (newRenderer != currentRenderer)
     {
+        std::unique_ptr<Renderer3D> renderer3D;
         switch (newRenderer)
         {
             case Renderer::Software:
-                nds->GPU.SetRenderer3D(std::make_unique<SoftRenderer>());
+                renderer3D = std::make_unique<SoftRenderer>();
                 break;
             case Renderer::OpenGl:
-                nds->GPU.SetRenderer3D(GLRenderer::New());
+                renderer3D = GLRenderer::New();
                 break;
             case Renderer::Compute:
-                nds->GPU.SetRenderer3D(ComputeRenderer::New());
+                renderer3D = ComputeRenderer::New();
                 break;
             default: __builtin_unreachable();
         }
-        currentRenderer = newRenderer;
+
+        if (renderer3D)
+        {
+            nds->GPU.SetRenderer3D(std::move(renderer3D));
+            currentRenderer = newRenderer;
+        }
+        else
+        {
+            // GLRenderer::New() returns nullptr when one of its shaders fails
+            // to compile (it compiles all of its programs eagerly), and
+            // ComputeRenderer::New() can fail the same way via the shared GL
+            // compositor. GPU::SetRenderer3D(nullptr) would silently install
+            // the software renderer while currentRenderer still claimed the
+            // requested one — and the GLRenderer casts below would then
+            // operate on a SoftRenderer object. Keep the previous working
+            // renderer instead and report the failure (visible in logcat).
+            // Return early: the renderSettings object was built for the
+            // requested renderer, so it must not be applied to the renderer
+            // that is still active. In practice only OpenGL can fail here:
+            // ComputeRenderer::New() compiles no shaders eagerly, so it
+            // effectively never fails.
+            Log(LogLevel::Error, "Failed to create requested 3D renderer (renderer=%d), keeping current renderer\n", static_cast<int>(newRenderer));
+            return;
+        }
     }
 
     switch (newRenderer)

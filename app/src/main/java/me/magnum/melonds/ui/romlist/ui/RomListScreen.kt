@@ -6,12 +6,14 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -104,7 +106,7 @@ fun RomListScreen(
             }
         },
         topBar = {
-            Box(Modifier.background(MaterialTheme.colors.primaryVariant).statusBarsPadding()) {
+            Column(Modifier.background(MaterialTheme.colors.primaryVariant).statusBarsPadding()) {
                 if (isSearchActive) {
                     SearchTopBar(
                         query = searchQuery,
@@ -130,6 +132,13 @@ fun RomListScreen(
                         onNavigateToSettings = onNavigateToSettings,
                     )
                 }
+                // PixelDs: garis aksen lime di bawah header
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(2.dp)
+                        .background(MaterialTheme.colors.secondary)
+                )
             }
         },
         backgroundColor = MaterialTheme.colors.surface,

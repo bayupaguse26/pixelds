@@ -101,4 +101,109 @@
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
     </style>
+
+    <!-- ===================================================================== -->
+    <!-- PixelDs Settings: tema khusus layar Settings (Midnight Lime).         -->
+    <!-- Dipakai HANYA oleh SettingsActivity (AndroidManifest) sehingga layar  -->
+    <!-- Settings + semua sub-layarnya (Video, Audio, dst.) selalu navy gelap -->
+    <!-- + lime, apa pun mode sistem/tema aplikasi. Daftar ROM & emulator     -->
+    <!-- tetap mengikuti pengaturan tema aplikasi (AppTheme).                  -->
+    <!-- ===================================================================== -->
+    <style name="AppTheme.Settings" parent="AppTheme">
+        <item name="android:windowBackground">@color/settingsBackground</item>
+        <item name="android:colorBackground">@color/settingsBackground</item>
+        <item name="colorBackground">@color/settingsBackground</item>
+        <item name="colorSurface">@color/settingsSurface</item>
+        <item name="android:textColorPrimary">@color/settingsTextPrimary</item>
+        <item name="android:textColorSecondary">@color/settingsTextSecondary</item>
+        <item name="android:textColorHint">#80FFFFFF</item>
+        <item name="colorAccent">@color/melonMain</item>
+        <item name="android:colorAccent">@color/melonMain</item>
+        <item name="colorControlNormal">@color/settingsControlNormal</item>
+        <item name="android:colorControlNormal">@color/settingsControlNormal</item>
+        <item name="colorControlActivated">@color/melonMain</item>
+        <item name="android:colorControlActivated">@color/melonMain</item>
+        <item name="colorControlHighlight">@color/settingsRipple</item>
+        <item name="android:colorControlHighlight">@color/settingsRipple</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="toolbarNavigationButtonStyle">@style/Toolbar.Button.Navigation.Settings</item>
+        <item name="preferenceTheme">@style/Preference.Settings</item>
+        <item name="alertDialogTheme">@style/SettingsDialog</item>
+    </style>
+
+    <!-- Panah kembali di toolbar Settings: lime, bukan putih -->
+    <style name="Toolbar.Button.Navigation.Settings" parent="Toolbar.Button.Navigation">
+        <item name="tint">@color/melonMain</item>
+    </style>
+
+    <!-- Dialog preferensi (mis. pilih Renderer / Internal resolution):
+         panel navy, teks putih, radio & tombol lime -->
+    <style name="SettingsDialog" parent="ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="android:colorBackground">@color/settingsSurface</item>
+        <item name="colorBackground">@color/settingsSurface</item>
+        <item name="colorSurface">@color/settingsSurface</item>
+        <item name="android:textColorPrimary">@color/settingsTextPrimary</item>
+        <item name="android:textColorSecondary">@color/settingsTextSecondary</item>
+        <item name="android:textColorHint">#80FFFFFF</item>
+        <item name="colorAccent">@color/melonMain</item>
+        <item name="android:colorAccent">@color/melonMain</item>
+        <item name="colorPrimary">@color/melonMain</item>
+        <item name="colorControlNormal">@color/settingsControlNormal</item>
+        <item name="android:colorControlNormal">@color/settingsControlNormal</item>
+        <item name="colorControlActivated">@color/melonMain</item>
+        <item name="android:colorControlActivated">@color/melonMain</item>
+    </style>
+
+    <!-- Overlay preferensi khusus Settings: semua baris memakai layout kartu
+         (preference_pixelds.xml), ikon terang, judul kategori lime. -->
+    <style name="Preference.Settings" parent="@style/Preference">
+        <item name="android:tint">@color/settingsIconTint</item>
+        <item name="preferenceStyle">@style/Preference.Item.Settings</item>
+        <item name="preferenceCategoryStyle">@style/Preference.Category.Settings</item>
+        <item name="preferenceCategoryTitleTextColor">@color/melonMain</item>
+        <item name="preferenceCategoryTitleTextAppearance">@style/Preference.Category.Title.Settings</item>
+        <item name="checkBoxPreferenceStyle">@style/Preference.CheckBox.Settings</item>
+        <item name="switchPreferenceCompatStyle">@style/Preference.Switch.Settings</item>
+        <item name="switchPreferenceStyle">@style/Preference.Switch.Settings</item>
+        <item name="dialogPreferenceStyle">@style/Preference.Dialog.Settings</item>
+        <item name="dropdownPreferenceStyle">@style/Preference.DropDown.Settings</item>
+        <item name="preferenceFragmentCompatStyle">@style/PreferenceFragment.Settings</item>
+    </style>
+
+    <style name="Preference.Item.Settings" parent="@style/Preference">
+        <item name="android:layout">@layout/preference_pixelds</item>
+    </style>
+
+    <style name="Preference.Switch.Settings" parent="@style/Preference.SwitchPreferenceCompat">
+        <item name="android:layout">@layout/preference_pixelds</item>
+    </style>
+
+    <style name="Preference.CheckBox.Settings" parent="@style/Preference.CheckBoxPreference">
+        <item name="android:layout">@layout/preference_pixelds</item>
+    </style>
+
+    <style name="Preference.Dialog.Settings" parent="@style/Preference.DialogPreference">
+        <item name="android:layout">@layout/preference_pixelds</item>
+    </style>
+
+    <style name="Preference.DropDown.Settings" parent="@style/Preference.DropDown">
+        <item name="android:layout">@layout/preference_pixelds</item>
+    </style>
+
+    <style name="Preference.Category.Settings" parent="@style/Preference.Category">
+        <item name="android:layout">@layout/preference_category_pixelds</item>
+    </style>
+
+    <style name="Preference.Category.Title.Settings" parent="TextAppearance.AppCompat.Small">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <!-- Divider antar item (hanya dipakai layar yang tidak mematikan divider,
+         mis. sub-layar MasterSwitch/Rewind): garis navy #1F2937 -->
+    <style name="PreferenceFragment.Settings" parent="@style/PreferenceFragment">
+        <item name="android:divider">@drawable/preference_divider</item>
+    </style>
 </resources>

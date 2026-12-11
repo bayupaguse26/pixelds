@@ -20,13 +20,25 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         style="@style/Toolbar"
-        app:layout_constraintTop_toBottomOf="@id/view_status_bar_background" />
+        app:layout_constraintTop_toBottomOf="@id/view_status_bar_background"
+        app:layout_constraintBottom_toTopOf="@id/view_accent_divider" />
+
+    <!-- PixelDs: garis aksen lime di bawah toolbar -->
+    <View
+        android:id="@+id/view_accent_divider"
+        android:layout_width="0dp"
+        android:layout_height="2dp"
+        android:background="@color/melonMain"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintBottom_toTopOf="@id/settings_container"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/settings_container"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintTop_toBottomOf="@id/view_accent_divider"
         app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

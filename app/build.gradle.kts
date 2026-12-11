@@ -13,6 +13,21 @@ plugins {
 
 android {
     signingConfigs {
+        create("debug") {
+            // PixelDs: keystore debug PERSISTEN yang di-commit di repo
+            // (app/debug.keystore, alias androiddebugkey, password "android").
+            // Build debug GitHub Actions dulu memakai debug keystore ephemeral
+            // milik runner (beda tiap build), sehingga signature APK berubah
+            // dan Android memaksa uninstall sebelum install build baru.
+            // Dengan keystore ini signature selalu sama, jadi update APK
+            // berikutnya bisa menimpa APK lama tanpa uninstall. Ini keystore
+            // DEBUG saja (bukan untuk release Play Store — release butuh
+            // keystore terpisah, lihat signingConfigs "release" di bawah).
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         create("release") {
             val props = Properties().apply {
                 val file = rootProject.file("local.properties")
@@ -71,6 +86,10 @@ android {
         }
         getByName("debug") {
             applicationIdSuffix = ".dev"
+            // PixelDs: pakai keystore debug persisten (app/debug.keystore),
+            // bukan keystore ephemeral bawaan Gradle — supaya signature APK
+            // sama di setiap build dan update bisa menimpa tanpa uninstall.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 

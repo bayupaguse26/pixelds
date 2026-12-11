@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PixelDs Settings: latar kartu item preferensi — bentuk rounded + ripple lime saat ditekan -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/settingsRipple">
+    <item android:id="@android:id/mask" android:drawable="@drawable/preference_item_shape" />
+    <item android:drawable="@drawable/preference_item_shape" />
+</ripple>

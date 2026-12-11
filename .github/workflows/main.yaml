@@ -1,13 +1,17 @@
 # PixelDs build (fork of melonDS Android).
 #
-# Build APK debug di GitHub Actions (gratis, tanpa keystore / tanpa secret).
+# Build APK debug di GitHub Actions (gratis, tanpa secret).
+# Build debug memakai keystore debug PERSISTEN yang di-commit di repo
+# (app/debug.keystore, alias androiddebugkey), jadi signature APK sama di
+# setiap build dan update APK bisa menimpa APK lama tanpa uninstall dulu.
 # Cara pakai: push ke branch mana pun, atau jalankan manual dari tab Actions
 # ("Run workflow"). APK bisa diunduh dari Artifacts di halaman run tersebut
 # (nama artifact: PixelDs).
 #
-# Catatan: ini build DEBUG (ditandatangani otomatis oleh Gradle), bukan release.
-# Untuk build release bertanda tangan sendiri, pakai .github/workflows/release.yaml
-# dan isi secret keystore sendiri.
+# Catatan: ini build DEBUG (ditandatangani keystore debug di repo), bukan
+# release. Keystore debug ini BUKAN untuk Play Store — untuk build release
+# bertanda tangan sendiri, pakai .github/workflows/release.yaml dan isi
+# secret keystore release sendiri.
 
 name: PixelDs Android Build
 

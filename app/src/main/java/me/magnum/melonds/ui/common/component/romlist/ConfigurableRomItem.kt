@@ -16,6 +16,7 @@ import androidx.compose.material.Divider
 import androidx.compose.material.Icon
 import androidx.compose.material.IconButton
 import androidx.compose.material.LocalContentAlpha
+import androidx.compose.material.MaterialTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
@@ -28,6 +29,7 @@ import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.
 import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component2
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -84,10 +86,15 @@ fun ConfigurableRomItem(
                         modifier = Modifier.fillMaxSize(),
                         imageVector = Icons.Default.Settings,
                         contentDescription = stringResource(R.string.rom_settings),
+                        // PixelDs: aksen lime pada tombol pengaturan ROM
+                        tint = MaterialTheme.colors.secondary.copy(
+                            alpha = if (enabled) ContentAlpha.high else ContentAlpha.disabled
+                        ),
                     )
                 }
             }
-            Divider()
+            // PixelDs: divider mengikuti warna tema (terang #DCDCDC, gelap #1F2937)
+            Divider(color = colorResource(R.color.divider))
         }
     }
 }

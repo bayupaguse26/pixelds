@@ -44,4 +44,18 @@
     <color name="statusError">#D51F12</color>
 
     <color name="white">#FFF</color>
+
+    <!-- PixelDs Settings: warna khusus layar Settings (Midnight Lime).
+         Didefinisikan HANYA di values/ (tanpa tandingan values-night) supaya
+         layar Settings selalu navy gelap, apa pun mode sistem/tema aplikasi.
+         Dipakai AppTheme.Settings + Preference.Settings (styles.xml). -->
+    <color name="settingsBackground">#0A0F16</color>
+    <color name="settingsSurface">#111827</color>
+    <color name="settingsIconChip">#1F2937</color>
+    <color name="settingsTextPrimary">#FFFFFF</color>
+    <color name="settingsTextSecondary">#B3FFFFFF</color>
+    <color name="settingsDivider">#1F2937</color>
+    <color name="settingsIconTint">#E5E7EB</color>
+    <color name="settingsControlNormal">#B3FFFFFF</color>
+    <color name="settingsRipple">#33A3E635</color>
 </resources>

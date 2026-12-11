@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -60,7 +61,8 @@ fun RomItem(
             retrieveTitleIcon = retrieveTitleIcon,
             contentPadding = contentPadding,
         )
-        Divider()
+        // PixelDs: divider mengikuti warna tema (terang #DCDCDC, gelap #1F2937)
+        Divider(color = colorResource(R.color.divider))
     }
 }
 
