@@ -129,6 +129,12 @@
         <item name="toolbarNavigationButtonStyle">@style/Toolbar.Button.Navigation.Settings</item>
         <item name="preferenceTheme">@style/Preference.Settings</item>
         <item name="alertDialogTheme">@style/SettingsDialog</item>
+        <!-- PixelDs 1.03: gaya switch eksplisit supaya ON/OFF switch selalu
+             kelihatan di semua toggle Settings (thumb putih, track lime saat ON,
+             abu-abu saat OFF). switchStyle = AppCompat (SwitchCompat),
+             android:switchStyle = framework (android.widget.Switch). -->
+        <item name="switchStyle">@style/Widget.PixelDs.SwitchCompat</item>
+        <item name="android:switchStyle">@style/Widget.PixelDs.Switch</item>
     </style>
 
     <!-- Panah kembali di toolbar Settings: lime, bukan putih -->
@@ -162,7 +168,7 @@
         <item name="preferenceCategoryTitleTextColor">@color/melonMain</item>
         <item name="preferenceCategoryTitleTextAppearance">@style/Preference.Category.Title.Settings</item>
         <item name="checkBoxPreferenceStyle">@style/Preference.CheckBox.Settings</item>
-        <item name="switchPreferenceCompatStyle">@style/Preference.Switch.Settings</item>
+        <item name="switchPreferenceCompatStyle">@style/Preference.SwitchCompat.Settings</item>
         <item name="switchPreferenceStyle">@style/Preference.Switch.Settings</item>
         <item name="dialogPreferenceStyle">@style/Preference.Dialog.Settings</item>
         <item name="dropdownPreferenceStyle">@style/Preference.DropDown.Settings</item>
@@ -173,8 +179,36 @@
         <item name="android:layout">@layout/preference_pixelds</item>
     </style>
 
-    <style name="Preference.Switch.Settings" parent="@style/Preference.SwitchPreferenceCompat">
+    <!-- PixelDs 1.03: gaya SwitchPreference (framework Switch).
+         DULU parent-nya Preference.SwitchPreferenceCompat, sehingga widget yang
+         ter-inflate adalah SwitchCompat — tapi SwitchPreference hanya men-sync
+         android.widget.Switch (cek `instanceof Switch`), jadi thumb TIDAK PERNAH
+         bergerak dan warnanya tidak berubah antara ON/OFF (yang berubah cuma
+         ripple kartu). Parent framework ini mengembalikan widget Switch yang
+         benar, sehingga onBindViewHolder men-sync checked state-nya. -->
+    <style name="Preference.Switch.Settings" parent="@style/Preference.SwitchPreference">
         <item name="android:layout">@layout/preference_pixelds</item>
+    </style>
+
+    <!-- Pasangan Compat-nya (untuk SwitchPreferenceCompat, kalau dipakai nanti):
+         widget SwitchCompat, parent tetap gaya Compat bawaan. -->
+    <style name="Preference.SwitchCompat.Settings" parent="@style/Preference.SwitchPreferenceCompat">
+        <item name="android:layout">@layout/preference_pixelds</item>
+    </style>
+
+    <!-- PixelDs 1.03: gaya switch eksplisit untuk Settings.
+         ON  = thumb di kanan + track lime; OFF = thumb di kiri + track abu-abu.
+         Tint di sini mengalahkan tint bawaan tema, jadi tampilannya sama di
+         semua API (minSdk 24) dan tidak tergantung drawable bawaan framework. -->
+    <style name="Widget.PixelDs.Switch" parent="@android:style/Widget.Material.CompoundButton.Switch">
+        <item name="android:thumbTint">@color/switch_thumb_tint</item>
+        <item name="android:trackTint">@color/switch_track_tint</item>
+    </style>
+
+    <style name="Widget.PixelDs.SwitchCompat" parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="thumbTint">@color/switch_thumb_tint</item>
+        <item name="trackTint">@color/switch_track_tint</item>
+        <item name="useMaterialThemeColors">false</item>
     </style>
 
     <style name="Preference.CheckBox.Settings" parent="@style/Preference.CheckBoxPreference">

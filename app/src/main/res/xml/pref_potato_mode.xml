@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PixelDs 1.03: layar Mode Kentang sendiri (dulu toggle di dalam Video).
+     Key toggle tetap "potato_mode" supaya setting pengguna tidak hilang. -->
+<PreferenceScreen
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <SwitchPreference
+            android:key="potato_mode"
+            android:title="@string/potato_mode"
+            android:summary="@string/potato_mode_summary"
+            app:iconSpaceReserved="false"
+            android:defaultValue="false" />
+
+    <Preference
+            android:title="@string/potato_mode_info_title"
+            android:summary="@string/potato_mode_info_summary"
+            app:iconSpaceReserved="false"
+            android:selectable="false" />
+
+</PreferenceScreen>

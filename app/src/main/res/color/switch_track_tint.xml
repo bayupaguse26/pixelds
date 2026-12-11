@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PixelDs 1.03: warna track switch di Settings — lime saat ON, abu-abu saat OFF. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:color="@color/melonMain" />
+    <item android:color="#4B5563" />
+</selector>

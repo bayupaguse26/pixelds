@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PixelDs 1.03: warna thumb switch di Settings — putih di ON maupun OFF.
+     Yang membedakan ON/OFF adalah posisi thumb (kanan/kiri) + warna track. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:color="#FFFFFF" />
+    <item android:color="#ECECEC" />
+</selector>

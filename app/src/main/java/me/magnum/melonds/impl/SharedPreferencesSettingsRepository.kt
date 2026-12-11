@@ -290,7 +290,13 @@ class SharedPreferencesSettingsRepository(
     override fun getVideoRenderer(): Flow<VideoRenderer> {
         return getOrCreatePreferenceSharedFlow("video_renderer") {
             val videoRendererPreference = preferences.getString("video_renderer", "software")!!
-            VideoRenderer.valueOf(videoRendererPreference.uppercase())
+            // PixelDs 1.03: renderer ketiga tidak lagi ditawarkan di UI. Pengguna
+            // lama yang masih menyimpan nilainya dimigrasikan ke OpenGL (renderer
+            // GPU yang sudah diperbaiki) supaya tidak stuck di renderer yang tak
+            // terlihat di daftar. Nilai tersimpan tidak ditulis ulang di sini —
+            // migrasi permanen dilakukan saat layar Video dibuka.
+            val migratedRenderer = if (videoRendererPreference.equals("compute", ignoreCase = true)) "opengl" else videoRendererPreference
+            VideoRenderer.valueOf(migratedRenderer.uppercase())
         }
     }
 

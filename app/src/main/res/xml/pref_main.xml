@@ -31,6 +31,13 @@
             app:icon="@drawable/ic_video"
             android:fragment="me.magnum.melonds.ui.settings.fragments.VideoPreferencesFragment" />
 
+    <!-- PixelDs 1.03: Mode Kentang punya entri sendiri (dulu toggle di dalam Video). -->
+    <Preference
+            android:title="@string/potato_mode"
+            android:summary="@string/potato_mode_entry_summary"
+            app:icon="@drawable/ic_settings"
+            android:fragment="me.magnum.melonds.ui.settings.fragments.PotatoModePreferencesFragment" />
+
     <Preference
             android:title="@string/category_audio"
             android:summary="@string/category_audio_summary"

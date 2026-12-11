@@ -230,6 +230,9 @@
     <string name="threaded_rendering_summary">Improves performance on 3D games when enabled but may cause graphical glitches.</string>
     <string name="potato_mode">Mode Kentang</string>
     <string name="potato_mode_summary">Satu ketukan untuk HP kentang: resolusi 1x, renderer OpenGL, tanpa filter, audio paling ringan, rewind mati. Matikan untuk mengembalikan pengaturanmu sebelumnya. Berlaku mulai game berikutnya dibuka.</string>
+    <string name="potato_mode_entry_summary">Preset ringan untuk HP kentang: resolusi 1x, OpenGL, tanpa filter.</string>
+    <string name="potato_mode_info_title">Apa yang diubah Mode Kentang?</string>
+    <string name="potato_mode_info_summary">Renderer jadi OpenGL, resolusi internal 1x, tanpa filter, audio paling ringan (tanpa interpolasi, bitrate 10-bit, latensi tinggi), dan rewind dimatikan. Pengaturan lamamu disimpan dan dikembalikan begitu Mode Kentang dimatikan.</string>
     <string name="category_video">Video</string>
     <string name="category_video_summary">Filter, threaded rendering, FPS counter</string>
     <string name="filter">Filter</string>
@@ -541,10 +544,13 @@
         <item>Bottom right</item>
     </string-array>
 
+    <!-- PixelDs 1.03: pilihan Renderer tinggal Software dan OpenGL.
+         Kode native renderer ketiga tetap ada, cuma disembunyikan dari UI;
+         pengguna lama yang menyimpan nilai lama itu dimigrasikan ke OpenGL
+         (lihat SharedPreferencesSettingsRepository + VideoPreferencesFragment). -->
     <string-array name="video_renderer_options">
         <item>Software</item>
         <item>OpenGL</item>
-        <item>Compute</item>
     </string-array>
 
     <string-array name="video_internal_resolution_options">
